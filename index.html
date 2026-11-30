@@ -156,7 +156,13 @@ var PACS_DEFAULT=[{"orden":"235671","fecha":"21/11/26","nombre":"AGUILAR ANTONEL
 {"orden":"239267","fecha":"27/11/26","nombre":"PAZ VALLEJOS, LAUTARO GIOVANNI","servicio":"Tomog. Hosp. Materno Inf.","atencion":"Urgencia","codigos":["34.10.01","34.10.13"],"fechaLlegada":"27/11/26"},
 {"orden":"238563","fecha":"27/11/26","nombre":"GALINDES CAHVARRIA, FLORENCIA ESMERALDA","servicio":"Resonador Boedo 1.5","atencion":"Urgencia","codigos":["34.20.02","34.20.01"],"fechaLlegada":"27/11/26"},
 {"orden":"239168","fecha":"27/11/26","nombre":"BURGOS, JESUS ANTONIO","servicio":"Resonador Boedo 1.5","atencion":"Internado","codigos":["34.20.22"],"fechaLlegada":"27/11/26"},
-{"orden":"239180","fecha":"27/11/26","nombre":"JUAREZ, LILIANA DEL CARMEN","servicio":"Tomografo Orán","atencion":"Programado","codigos":["34.10.10","34.10.12"],"fechaLlegada":"27/11/26"}];
+{"orden":"239180","fecha":"27/11/26","nombre":"JUAREZ, LILIANA DEL CARMEN","servicio":"Tomografo Orán","atencion":"Programado","codigos":["34.10.10","34.10.12"],"fechaLlegada":"27/11/26"},
+{"orden":"236459","fecha":"28/11/26","nombre":"COLQUE, ELISEO NICODEMIO","servicio":"Resonador Boedo 1.5","atencion":"Programado","codigos":["34.20.02"],"fechaLlegada":"30/11/26"},
+{"orden":"237068","fecha":"28/11/26","nombre":"FARIAS, MAIRA ALEJANDRA","servicio":"Resonador Boedo 1.5","atencion":"Programado","codigos":["34.20.02"],"fechaLlegada":"30/11/26"},
+{"orden":"237120","fecha":"28/11/26","nombre":"CUELLAR, JOSEFA BEATRIZ","servicio":"Resonador Boedo 1.5","atencion":"Programado","codigos":["34.20.02"],"fechaLlegada":"30/11/26"},
+{"orden":"237219","fecha":"29/11/26","nombre":"BASUALDO, LOURDES MARIA ALEJANDRA","servicio":"Resonador Boedo 1.5","atencion":"Programado","codigos":["34.20.02"],"fechaLlegada":"30/11/26"},
+{"orden":"237233","fecha":"29/11/26","nombre":"ARCE, DANIEL ALEJANDRO","servicio":"Resonador Boedo 1.5","atencion":"Programado","codigos":["34.20.02"],"fechaLlegada":"30/11/26"},
+{"orden":"239411","fecha":"28/11/26","nombre":"FERNANDEZ, SEGUNDO","servicio":"Tomog. Hosp. Materno Inf.","atencion":"Programado","codigos":["34.10.08","34.10.11"],"fechaLlegada":"30/11/26"}];
 
 // ── Estado global ───────────────────────────────────────────────────────────
 var currentUser = null;
@@ -621,8 +627,14 @@ function renderAdmin(tab){
     todosLosPacientes.forEach(function(p){
       var esInf=todosEstadoMap[p.orden]==='informado'||!!p.fechaInformadoISO;
       if(esInf){
-        var parts=(p.fecha||'').split('/');
-        if(parts.length===3){var mk=parts[1]+'/20'+parts[2];mesesDisp[mk]=true;}
+        if(window._liqOrden==='informado' && p.fechaInformadoISO){
+          var d=new Date(p.fechaInformadoISO);
+          var mk=((d.getMonth()+1)<10?'0':'')+(d.getMonth()+1)+'/'+d.getFullYear();
+          mesesDisp[mk]=true;
+        } else {
+          var parts=(p.fecha||'').split('/');
+          if(parts.length===3){var mk=parts[1]+'/20'+parts[2];mesesDisp[mk]=true;}
+        }
       }
     });
     var mksDisp=Object.keys(mesesDisp).sort();
@@ -673,6 +685,11 @@ function renderAdmin(tab){
       var estudiosMes=todosLosPacientes.filter(function(p){
         var esInf=todosEstadoMap[p.orden]==='informado'||!!p.fechaInformadoISO;
         if(!esInf) return false;
+        if(window._liqOrden==='informado' && p.fechaInformadoISO){
+          var d=new Date(p.fechaInformadoISO);
+          var mk2=((d.getMonth()+1)<10?'0':'')+(d.getMonth()+1)+'/'+d.getFullYear();
+          return mk2===mesSel;
+        }
         var parts=(p.fecha||'').split('/');
         if(parts.length!==3) return false;
         return (parts[1]+'/20'+parts[2])===mesSel;
@@ -847,6 +864,11 @@ function renderAdmin(tab){
       var estudios=todosP.filter(function(p){
         if(todosE[p.orden]!=='informado') return false;
         if(todosA[p.orden]!==medId) return false;
+        if(ordenPorDia && p.fechaInformadoISO){
+          var d=new Date(p.fechaInformadoISO);
+          var mk2=((d.getMonth()+1)<10?'0':'')+(d.getMonth()+1)+'/'+d.getFullYear();
+          return mk2===mesSel;
+        }
         var parts=(p.fecha||'').split('/');
         if(parts.length!==3) return false;
         return (parts[1]+'/20'+parts[2])===mesSel;
@@ -1065,6 +1087,11 @@ function renderAdmin(tab){
       var estudiosMedico=todosP.filter(function(p){
         if(todosE[p.orden]!=='informado') return false;
         if(todosA[p.orden]!==medId) return false;
+        if(window._liqOrden==='informado' && p.fechaInformadoISO){
+          var d=new Date(p.fechaInformadoISO);
+          var mk2=((d.getMonth()+1)<10?'0':'')+(d.getMonth()+1)+'/'+d.getFullYear();
+          return mk2===mesSel;
+        }
         var parts=(p.fecha||'').split('/');
         if(parts.length!==3) return false;
         return (parts[1]+'/20'+parts[2])===mesSel;
@@ -1335,9 +1362,15 @@ function renderMiLiquidacion(medId, todosPacs, todosEstado){
     var esInf=allEstado[p.orden]==='informado'||!!p.fechaInformadoISO;
     if(!esInf) return;
     if(allAsig[p.orden]!==medId) return;
-    var parts=(p.fecha||'').split('/');
-    if(parts.length!==3) return;
-    var mk=parts[1]+'/20'+parts[2];
+    var mk;
+    if(window._miliqOrden==='informado' && p.fechaInformadoISO){
+      var d=new Date(p.fechaInformadoISO);
+      mk=((d.getMonth()+1)<10?'0':'')+(d.getMonth()+1)+'/'+d.getFullYear();
+    } else {
+      var parts=(p.fecha||'').split('/');
+      if(parts.length!==3) return;
+      mk=parts[1]+'/20'+parts[2];
+    }
     if(!mesesMap[mk]) mesesMap[mk]=[];
     mesesMap[mk].push(p);
   });
@@ -1537,6 +1570,11 @@ window.exportarMiLiqPDF=function(medId, mesSel){
   var estudios=allPacs.filter(function(p){
     if(allEstado[p.orden]!=='informado') return false;
     if(allAsig[p.orden]!==medId) return false;
+    if(ordenPorDiaMi && p.fechaInformadoISO){
+      var d=new Date(p.fechaInformadoISO);
+      var mk2=((d.getMonth()+1)<10?'0':'')+(d.getMonth()+1)+'/'+d.getFullYear();
+      return mk2===mesSel;
+    }
     var parts=(p.fecha||'').split('/');
     if(parts.length!==3) return false;
     return (parts[1]+'/20'+parts[2])===mesSel;
