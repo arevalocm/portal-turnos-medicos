@@ -382,6 +382,13 @@ async function loadFromFirebase(){
     var rm=s.indexOf('IRM')>=0||s.indexOf('RESONAN')>=0||s.indexOf('RESONADOR')>=0;
     if(!rm && esMismoMes(p.fecha, mmAA, yyAA)) acumAA[med]=(acumAA[med]||0)+(p.codigos?p.codigos.length:1);
   });
+  // Paso 1b: forzar resonancias a Medina siempre (corrije asignaciones erróneas previas)
+  pacientes.forEach(function(p){
+    var s=(p.servicio||'').toUpperCase();
+    var rm=s.indexOf('IRM')>=0||s.indexOf('RESONAN')>=0||s.indexOf('RESONADOR')>=0;
+    if(rm && asignaciones[p.orden]!=='medina'){ asignaciones[p.orden]='medina'; }
+  });
+
   // Paso 2: autoasignar solo los nuevos (sin asignación en Firebase)
   pacientes.forEach(function(p){
     if(asignaciones[p.orden]) return; // ya tiene asignación → preservar
@@ -1299,6 +1306,13 @@ async function reaplicar(){
     if(med && acum[med]!==undefined){
       acum[med]+=(p.codigos?p.codigos.length:1);
     }
+  });
+
+  // Paso 1b: forzar resonancias a Medina siempre (corrije asignaciones erróneas previas)
+  pacientes.forEach(function(p){
+    var s=(p.servicio||'').toUpperCase();
+    var rm=s.indexOf('RESONAN')>=0||s.indexOf('RESONADOR')>=0||s.indexOf('IRM')>=0;
+    if(rm && asignaciones[p.orden]!=='medina'){ asignaciones[p.orden]='medina'; }
   });
 
   // Paso 2: asignar solo los estudios sin médico
