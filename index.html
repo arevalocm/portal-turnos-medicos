@@ -495,14 +495,25 @@ var PACS_DEFAULT=[{"orden":"235671","fecha":"21/11/26","nombre":"AGUILAR ANTONEL
 {"orden":"242624","fecha":"23/12/26","nombre":"RUPERTO, NESTOR","servicio":"Tomografo Orán","atencion":"Urgencia","codigos":["34.10.01","34.10.10"],"fechaLlegada":"24/12/26"},
 {"orden":"242627","fecha":"23/12/26","nombre":"261223NNAdultoMasculinoHs2102","servicio":"Tomografo Orán","atencion":"Urgencia","codigos":["34.10.01","34.10.10"],"fechaLlegada":"24/12/26"},
 {"orden":"242574","fecha":"23/12/26","nombre":"VILLA ALBIZU, MARGARITA","servicio":"Tomog. Hosp. Materno Inf.","atencion":"Urgencia","codigos":["34.10.07","34.10.08","34.10.10"],"fechaLlegada":"24/12/26"},
-{"orden":"242495","fecha":"23/12/26","nombre":"CORBALAN, GLADIS RAMONA","servicio":"Tomografo Orán","atencion":"Programado","codigos":["34.10.07","34.10.08"],"fechaLlegada":"24/12/26"}];
+{"orden":"242495","fecha":"23/12/26","nombre":"CORBALAN, GLADIS RAMONA","servicio":"Tomografo Orán","atencion":"Programado","codigos":["34.10.07","34.10.08"],"fechaLlegada":"24/12/26"},
+{"orden":"242597","fecha":"23/12/26","nombre":"RAMIREZ, REINALDO ALFREDO","servicio":"Tomografo Orán","atencion":"Urgencia","codigos":["34.10.01","34.10.10"],"fechaLlegada":"28/12/26"},
+{"orden":"242608","fecha":"23/12/26","nombre":"MENDEZ, RICARDO","servicio":"Tomografo Orán","atencion":"Urgencia","codigos":["34.10.07","34.10.08","34.10.10"],"fechaLlegada":"28/12/26"},
+{"orden":"242934","fecha":"28/12/26","nombre":"ZERPA, MARIA EPIFANIA","servicio":"Tomog. Papa Francisco","atencion":"Urgencia","codigos":["34.10.10"],"fechaLlegada":"28/12/26"},
+{"orden":"242982","fecha":"28/12/26","nombre":"SERRANO, ROSMARIE  AYELEN","servicio":"Tomog. Papa Francisco","atencion":"Urgencia","codigos":["34.10.08"],"fechaLlegada":"28/12/26"},
+{"orden":"242991","fecha":"28/12/26","nombre":"PRIMERO, NELIDA GRISELDA","servicio":"Tomografo Orán","atencion":"Urgencia","codigos":["34.10.01"],"fechaLlegada":"28/12/26"},
+{"orden":"240662","fecha":"26/12/26","nombre":"GONZALEZ, ERNESTO RUBEN","servicio":"Resonador Boedo 1.5","atencion":"Programado","codigos":["34.20.01","34.20.02"],"fechaLlegada":"28/12/26"},
+{"orden":"242978","fecha":"28/12/26","nombre":"MANUEL, GLORIA ESTER","servicio":"Tomografo Orán","atencion":"Programado","codigos":["34.10.10"],"fechaLlegada":"28/12/26"},
+{"orden":"241751","fecha":"28/12/26","nombre":"VASQUEZ RUEDA, FACUNDO JOSE","servicio":"Tomog. Hosp. Materno Inf.","atencion":"Programado","codigos":["34.10.10","34.10.08","34.10.07","34.10.12"],"fechaLlegada":"28/12/26"},
+{"orden":"242365","fecha":"28/12/26","nombre":"ROMERO, SUSANA BEATRIZ","servicio":"Tomografo Orán","atencion":"Programado","codigos":["34.10.10"],"fechaLlegada":"28/12/26"},
+{"orden":"240822","fecha":"27/12/26","nombre":"SOLVEYRA, ELIZABETH","servicio":"Resonador Boedo 1.5","atencion":"Programado","codigos":["34.20.01"],"fechaLlegada":"28/12/26"},
+{"orden":"240904","fecha":"28/12/26","nombre":"SANCHEZ, ALBERTO LISARDO","servicio":"Resonador Boedo 1.5","atencion":"Programado","codigos":["34.20.02"],"fechaLlegada":"28/12/26"}];
 
 // ── Conciliación con el RIS ─────────────────────────────────────────────────
 // RIS_PENDIENTES: órdenes que el RIS mostraba como PENDIENTES del Dr. Arévalo en RIS_SNAPSHOT_ISO.
 // Se actualiza en cada "actualizar". Si el portal tiene alguna como "informado" (marcada ANTES del
 // snapshot) pero el RIS la sigue teniendo pendiente, el admin la vuelve a pendiente al iniciar sesión.
-var RIS_SNAPSHOT_ISO="2026-12-28T11:40:00.000Z";
-var RIS_PENDIENTES=["242043","242075","242077","242073","242024","242089","242091","242093","242099","242100","242103","242105","242114","242109","242115","242119","242121","242123","242125","242126","242138","242141","242132","242129","242145","242146","242150","242149","242133","242158","242245","242296","242278","242243","242312","242214","242282","242292","242326","242331","241548","242377","242411","241497","242248","242409","242467","242468","242469","242475","242482","242235","242353","242484","242498","242486","241583","242506","241596","242607","242624","242574","242495"];
+var RIS_SNAPSHOT_ISO="2026-12-28T19:40:00.000Z";
+var RIS_PENDIENTES=["242043","242077","242024","242093","242109","242119","242121","242123","242126","242141","242145","242146","242150","242133","242158","242245","242243","242278","242312","242214","242282","242292","242331","241548","242377","242411","241497","242248","242409","242467","242468","242475","242482","242235","242353","242484","242498","242486","241583","242506","241596","242597","242608","242607","242624","242574","242495","242934","242982","242991","240662","242978","241751","242365","240822","240904"];
 
 // ── Estado global ───────────────────────────────────────────────────────────
 var currentUser = null;
