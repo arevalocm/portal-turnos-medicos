@@ -506,14 +506,24 @@ var PACS_DEFAULT=[{"orden":"235671","fecha":"21/11/26","nombre":"AGUILAR ANTONEL
 {"orden":"241751","fecha":"28/12/26","nombre":"VASQUEZ RUEDA, FACUNDO JOSE","servicio":"Tomog. Hosp. Materno Inf.","atencion":"Programado","codigos":["34.10.10","34.10.08","34.10.07","34.10.12"],"fechaLlegada":"28/12/26"},
 {"orden":"242365","fecha":"28/12/26","nombre":"ROMERO, SUSANA BEATRIZ","servicio":"Tomografo Orán","atencion":"Programado","codigos":["34.10.10"],"fechaLlegada":"28/12/26"},
 {"orden":"240822","fecha":"27/12/26","nombre":"SOLVEYRA, ELIZABETH","servicio":"Resonador Boedo 1.5","atencion":"Programado","codigos":["34.20.01"],"fechaLlegada":"28/12/26"},
-{"orden":"240904","fecha":"28/12/26","nombre":"SANCHEZ, ALBERTO LISARDO","servicio":"Resonador Boedo 1.5","atencion":"Programado","codigos":["34.20.02"],"fechaLlegada":"28/12/26"}];
+{"orden":"240904","fecha":"28/12/26","nombre":"SANCHEZ, ALBERTO LISARDO","servicio":"Resonador Boedo 1.5","atencion":"Programado","codigos":["34.20.02"],"fechaLlegada":"28/12/26"},
+{"orden":"242898","fecha":"28/12/26","nombre":"CISNEROS, TATIANA JAQUELINE","servicio":"Tomog. Hosp. Materno Inf.","atencion":"Urgencia","codigos":["34.10.12","34.10.12","34.10.01"],"fechaLlegada":"29/12/26"},
+{"orden":"242911","fecha":"28/12/26","nombre":"CORONEL, MATIAS EZEQUIEL","servicio":"Tomog. Hosp. Materno Inf.","atencion":"Urgencia","codigos":["34.10.01"],"fechaLlegada":"29/12/26"},
+{"orden":"243061","fecha":"28/12/26","nombre":"GUANTAY, POLONIA","servicio":"Tomog. Hosp. Materno Inf.","atencion":"Urgencia","codigos":["34.10.01"],"fechaLlegada":"29/12/26"},
+{"orden":"242614","fecha":"28/12/26","nombre":"FLORES, AZUCENA  PRIMITIVA","servicio":"Tomografo Orán","atencion":"Programado","codigos":["34.10.07","34.10.08"],"fechaLlegada":"29/12/26"},
+{"orden":"242489","fecha":"28/12/26","nombre":"VALDIVIEZO, ALCIRA","servicio":"Tomografo Orán","atencion":"Programado","codigos":["34.10.01"],"fechaLlegada":"29/12/26"},
+{"orden":"240135","fecha":"28/12/26","nombre":"CALVO, MONICA BEATRIZ","servicio":"Tomog. Hosp. Materno Inf.","atencion":"Programado","codigos":["34.10.10","34.10.08","34.10.07"],"fechaLlegada":"29/12/26"},
+{"orden":"240268","fecha":"28/12/26","nombre":"VARA, PATRICIA ELIZABETH","servicio":"Resonador Orán","atencion":"Programado","codigos":["34.20.13","34.20.05"],"fechaLlegada":"29/12/26"},
+{"orden":"240836","fecha":"28/12/26","nombre":"ARROYO, ILDA GRACIELA","servicio":"Resonador Boedo 1.5","atencion":"Programado","codigos":["34.20.13","34.20.05"],"fechaLlegada":"29/12/26"},
+{"orden":"240612","fecha":"28/12/26","nombre":"MOLINA, ARIANA AYLEN","servicio":"Resonador Orán","atencion":"Programado","codigos":["34.20.13"],"fechaLlegada":"29/12/26"},
+{"orden":"240683","fecha":"28/12/26","nombre":"LOPEZ, JUAN CARLOS","servicio":"Resonador Orán","atencion":"Programado","codigos":["34.20.13"],"fechaLlegada":"29/12/26"}];
 
 // ── Conciliación con el RIS ─────────────────────────────────────────────────
 // RIS_PENDIENTES: órdenes que el RIS mostraba como PENDIENTES del Dr. Arévalo en RIS_SNAPSHOT_ISO.
 // Se actualiza en cada "actualizar". Si el portal tiene alguna como "informado" (marcada ANTES del
 // snapshot) pero el RIS la sigue teniendo pendiente, el admin la vuelve a pendiente al iniciar sesión.
-var RIS_SNAPSHOT_ISO="2026-12-28T19:40:00.000Z";
-var RIS_PENDIENTES=["242043","242077","242024","242093","242109","242119","242121","242123","242126","242141","242145","242146","242150","242133","242158","242245","242243","242278","242312","242214","242282","242292","242331","241548","242377","242411","241497","242248","242409","242467","242468","242475","242482","242235","242353","242484","242498","242486","241583","242506","241596","242597","242608","242607","242624","242574","242495","242934","242982","242991","240662","242978","241751","242365","240822","240904"];
+var RIS_SNAPSHOT_ISO="2026-12-29T11:45:00.000Z";
+var RIS_PENDIENTES=["242077","242024","242093","242109","242121","242123","242126","242141","242145","242150","242133","242158","242245","242243","242312","242282","242331","242377","241497","242467","242475","242482","242235","242353","242484","242498","242486","241583","242506","241596","242597","242607","242624","242574","242495","242934","242898","242991","242911","243061","242365","242614","242489","240135","240268","240836","240612","240683"];
 
 // ── Estado global ───────────────────────────────────────────────────────────
 var currentUser = null;
