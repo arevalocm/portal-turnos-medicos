@@ -516,14 +516,29 @@ var PACS_DEFAULT=[{"orden":"235671","fecha":"21/11/26","nombre":"AGUILAR ANTONEL
 {"orden":"240268","fecha":"28/12/26","nombre":"VARA, PATRICIA ELIZABETH","servicio":"Resonador Orán","atencion":"Programado","codigos":["34.20.13","34.20.05"],"fechaLlegada":"29/12/26"},
 {"orden":"240836","fecha":"28/12/26","nombre":"ARROYO, ILDA GRACIELA","servicio":"Resonador Boedo 1.5","atencion":"Programado","codigos":["34.20.13","34.20.05"],"fechaLlegada":"29/12/26"},
 {"orden":"240612","fecha":"28/12/26","nombre":"MOLINA, ARIANA AYLEN","servicio":"Resonador Orán","atencion":"Programado","codigos":["34.20.13"],"fechaLlegada":"29/12/26"},
-{"orden":"240683","fecha":"28/12/26","nombre":"LOPEZ, JUAN CARLOS","servicio":"Resonador Orán","atencion":"Programado","codigos":["34.20.13"],"fechaLlegada":"29/12/26"}];
+{"orden":"240683","fecha":"28/12/26","nombre":"LOPEZ, JUAN CARLOS","servicio":"Resonador Orán","atencion":"Programado","codigos":["34.20.13"],"fechaLlegada":"29/12/26"},
+{"orden":"243139","fecha":"29/12/26","nombre":"DOUGLAS, JOSE RAUL","servicio":"Tomog. Papa Francisco","atencion":"Urgencia","codigos":["34.10.10","34.10.08","34.10.07","34.10.12"],"fechaLlegada":"30/12/26"},
+{"orden":"243152","fecha":"29/12/26","nombre":"APAZA, IVAN ALEJANDRO","servicio":"Tomog. Hosp. Materno Inf.","atencion":"Urgencia","codigos":["34.10.01"],"fechaLlegada":"30/12/26"},
+{"orden":"243219","fecha":"29/12/26","nombre":"ESCOBAR, RAFAEL MILTON","servicio":"Tomografo Tartagal","atencion":"Urgencia","codigos":["34.10.08"],"fechaLlegada":"30/12/26"},
+{"orden":"243220","fecha":"29/12/26","nombre":"SALAS, ELIAS DANIEL","servicio":"Tomografo Tartagal","atencion":"Urgencia","codigos":["34.10.08"],"fechaLlegada":"30/12/26"},
+{"orden":"243215","fecha":"29/12/26","nombre":"LOPEZ ALZOGARAY, MATEO LEANDRO","servicio":"Tomog. Hosp. Materno Inf.","atencion":"Urgencia","codigos":["34.10.01","34.10.12"],"fechaLlegada":"30/12/26"},
+{"orden":"243205","fecha":"29/12/26","nombre":"FABIAN, LUIS ANGEL","servicio":"Tomog. Papa Francisco","atencion":"Urgencia","codigos":["34.10.01"],"fechaLlegada":"30/12/26"},
+{"orden":"243225","fecha":"29/12/26","nombre":"MORENO, LISBETH ALHELI","servicio":"Tomog. Hosp. Materno Inf.","atencion":"Urgencia","codigos":["34.10.01"],"fechaLlegada":"30/12/26"},
+{"orden":"243223","fecha":"29/12/26","nombre":"ALVAREZ, MARCOS FERNANDO","servicio":"Tomog. Papa Francisco","atencion":"Urgencia","codigos":["34.10.08","34.10.07"],"fechaLlegada":"30/12/26"},
+{"orden":"243222","fecha":"29/12/26","nombre":"SUBELSA, LUIS EDGARDO","servicio":"Tomografo Orán","atencion":"Urgencia","codigos":["34.10.01","34.10.07","34.10.08","34.10.10","34.10.13"],"fechaLlegada":"30/12/26"},
+{"orden":"243226","fecha":"29/12/26","nombre":"VILCA, MARIALENA ELIZABETH","servicio":"Tomog. Hosp. Materno Inf.","atencion":"Urgencia","codigos":["34.10.01"],"fechaLlegada":"30/12/26"},
+{"orden":"243235","fecha":"29/12/26","nombre":"MORALES, EDUARDO BUENAVENTURA","servicio":"Tomografo Cafayate","atencion":"Urgencia","codigos":["34.10.10"],"fechaLlegada":"30/12/26"},
+{"orden":"243229","fecha":"29/12/26","nombre":"MORGADO LAVILLA, MARIA FERNANDA","servicio":"Tomog. Hosp. Materno Inf.","atencion":"Urgencia","codigos":["34.10.10","34.10.08","34.10.07"],"fechaLlegada":"30/12/26"},
+{"orden":"243244","fecha":"29/12/26","nombre":"CUELLAR, ROBERTO","servicio":"Tomografo Orán","atencion":"Urgencia","codigos":["34.10.01"],"fechaLlegada":"30/12/26"},
+{"orden":"243201","fecha":"29/12/26","nombre":"PADILLA, LILIANA RAQUEL","servicio":"Tomog. Hosp. Materno Inf.","atencion":"Urgencia","codigos":["34.10.01"],"fechaLlegada":"30/12/26"},
+{"orden":"242995","fecha":"29/12/26","nombre":"TORRES, VELIA RAMONA","servicio":"Tomog. Hosp. Materno Inf.","atencion":"Internado","codigos":["34.10.10","34.10.99","34.10.08","34.10.07"],"fechaLlegada":"30/12/26"}];
 
 // ── Conciliación con el RIS ─────────────────────────────────────────────────
 // RIS_PENDIENTES: órdenes que el RIS mostraba como PENDIENTES del Dr. Arévalo en RIS_SNAPSHOT_ISO.
 // Se actualiza en cada "actualizar". Si el portal tiene alguna como "informado" (marcada ANTES del
 // snapshot) pero el RIS la sigue teniendo pendiente, el admin la vuelve a pendiente al iniciar sesión.
-var RIS_SNAPSHOT_ISO="2026-12-29T11:45:00.000Z";
-var RIS_PENDIENTES=["242077","242024","242093","242109","242121","242123","242126","242141","242145","242150","242133","242158","242245","242243","242312","242282","242331","242377","241497","242467","242475","242482","242235","242353","242484","242498","242486","241583","242506","241596","242597","242607","242624","242574","242495","242934","242898","242991","242911","243061","242365","242614","242489","240135","240268","240836","240612","240683"];
+var RIS_SNAPSHOT_ISO="2026-12-30T11:20:00.000Z";
+var RIS_PENDIENTES=["242077","243139","242365","242614","243152","240135","243219","243220","243215","243205","243225","243223","243222","243226","243235","243229","243244","243201","242995"];
 
 // ── Estado global ───────────────────────────────────────────────────────────
 var currentUser = null;
